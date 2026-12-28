@@ -826,7 +826,7 @@ const P=[
   chips:['KNX','DALI','Panel design'],art:artPlan,
   story:'Working from the project drawings, the proposal is a KNX control system for the property, with the lighting mainly on DALI. The current stage is planning the modules and the distribution panels so the cabling and panel space are fixed before first fix.',
   groups:[['Scope being planned',['KNX control system','DALI lighting control','KNX module schedule','Panel layout and planning']]]},
- {id:'cinnabar',tag:'Wapping, London',title:'Wapping pump and valve control',
+ {id:'cinnabar',tag:'Wapping, London',ptype:'Apartment',devices:'5–10',title:'Wapping pump and valve control',
   sum:'A system that spots water leaks in the basement and warns the concierge straight away, so a burst pipe can be stopped before it floods the building.',
   chips:['KNX','Leak detection','Pump control','Valve control'],sent:'1 KNX keypad with status display and buzzer, 1 relay module, 1 power supply, 1 logic module and 4 water leak sensors, plus 32 A contactors added to the pump panel and the valve.',art:'',plain:true,
   story:'A burst pump pipe in the basement once flooded several flats. Four water leak sensors in the plant room are now wired to the concierge desk, where a small wall panel shows the status and sounds a buzzer. If water is found, the buzzer keeps going until it’s fixed and the valve shuts by itself, while the pump can still be switched on or off by hand. It all runs on KNX, a wired building-control system.',_oldStory:'The pump and its pipework in the basement burst and flooded several units. To stop it happening again, we ran a cable from the basement plant room to the concierge and fitted four water leak sensors in the plant room. All the control devices are KNX. The concierge has a KNX keypad with a status display and a buzzer. In the basement there is a KNX relay module, power supply and logic module, and contactors were added to the pump panel and the normally open valve. When a leak is found, the buzzer sounds until it’s fixed and the valve locks out, but the pump can still be switched on or off whenever needed.',
@@ -924,7 +924,7 @@ const KAPP={light:['Lighting','light'],shade:['Blind and shutter control','shade
 const RES=/residence|townhouse|villa|house|apartment|full building/i;
 function knxTx(p){const c=PJ.find(x=>x.id===p.id)||{},ICO=Object.fromEntries(AP.map(a=>[a[0],a[2]])),sysl=c.sys||p.chips||[],knx=sysl.includes('KNX');
  const tba='<span class="tba">To be added</span>',v=x=>x?esc(String(x)):tba,role=Object.fromEntries(p.role||[]);
- const det=[['Project category',c.type],['Project type',p.ptype||(RES.test(c.type||'')?'Residential':'')],['Location',c.loc],['Country',c.country],['Status',c.status||p.status],['Year of completion',p.year||c.year],['Project size',p.size],[knx?'Number of KNX devices used':'Number of devices used',p.devices],[knx?'KNX transmission media':'Transmission media',p.media||(knx?'Twisted pair (TP)':/Dynalite/.test(sysl.join())?'Wired Dynalite network':'')],['Man hours',p.hours],['Man power',p.men]];
+ const det=[['Project category',c.type],['Project type',p.ptype||(RES.test(c.type||'')?'Residential':'')],['Location',c.loc],['Country',c.country],['Status',c.status||p.status],['Year of completion',p.year||c.year],[knx?'Number of KNX devices used':'Number of devices used',p.devices],[knx?'KNX transmission media':'Transmission media',p.media||(knx?'Twisted pair (TP)':/Dynalite/.test(sysl.join())?'Wired Dynalite network':'')]];
  const apps=(c.apps||[]).map(k=>KAPP[k]).filter(Boolean);
  const sys=p.sent||p.groups.map(([g,it])=>`${g}: ${andJ(it.map((x,i)=>i&&/^[A-Z][a-z]/.test(x)?x.charAt(0).toLowerCase()+x.slice(1):x))}.`).join(' ');
  const rel=PJ.filter(x=>x.id!==p.id&&x.region===c.region&&x.plate>=0).slice(0,4);
@@ -934,7 +934,6 @@ function knxTx(p){const c=PJ.find(x=>x.id===p.id)||{},ICO=Object.fromEntries(AP.
  +`<h4 class="sec">Project details</h4><dl class="role kd">${det.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${v(b)}</dd></div>`).join('')}</dl>`
  +`<h4>Featured in this project</h4><p>${esc(sysl.join(' · '))}</p>`
  +`<h4 class="sec">Detailed description</h4><h5>Project description</h5><p>${esc(p.story)}</p>`
- +`<h5>Energy efficiency</h5><p>${p.energy?esc(p.energy):tba}</p>`
  +`<h5>Innovation</h5><p>${p.innov?esc(p.innov):tba}</p>`
  +(sys?`<h5>Applications used</h5><p>${esc(sys)}</p>`:'')
  +(p.scope?`<h5 data-k="scope">My scope of work</h5><p>${esc(p.scope.map(x=>x.replace(/\.$/,'')).join('. '))}.</p>`:'')
@@ -991,7 +990,7 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='A
 const AP=[['light','Lighting','M20 6a9 9 0 0 0-5 16.5V27h10v-4.5A9 9 0 0 0 20 6zM16 31h8M17 35h6'],['shade','Shading','M6 6h28M8 6v22M32 6v22M8 12h24M8 18h24M8 24h24M20 28v6'],['climate','Climate','M20 4v32M6 12l28 16M6 28l28-16'],['security','Security','M20 4l13 5v9c0 9-6 15-13 18C13 33 7 27 7 18V9z'],['av','Audio and video','M10 15h6l8-7v24l-8-7h-6zM29 14a8 8 0 0 1 0 12'],['control','Control','M8 8h10v10H8zM22 8h10v10H22zM8 22h10v10H8zM22 22h10v10H22z']];
 const ic=(d,w=2.4)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const PJ=[
- {id:'cinnabar',loc:'Wapping, London',type:'Full building',status:'',country:'United Kingdom',region:'Europe',year:null,sys:['KNX','Pump control','Valve control'],apps:['climate','control'],plate:5,vb:'0 0 1600 1200',thumb:PL[5].art,photo:true},
+ {id:'cinnabar',loc:'Wapping, London',type:'Commercial',status:'Completed',country:'United Kingdom',region:'Europe',year:2026,sys:['KNX','Pump control','Valve control'],apps:['climate','control'],plate:5,vb:'0 0 1600 1200',thumb:PL[5].art,photo:true},
  {id:'knightsbridge',loc:'Knightsbridge, London',type:'Townhouse',status:'Completed',country:'United Kingdom',region:'Europe',year:null,sys:['KNX','Control4','CoolMaster','MDT','Ekinex'],apps:['light','shade','climate','security','av','control'],plate:1,vb:'0 0 1500 2000',thumb:panelPhoto,photo:true},
  {id:'cavendish',loc:'Cavendish Avenue',type:'Residence',status:'In design',country:'United Kingdom',region:'Europe',year:null,sys:['KNX','DALI'],apps:['light','control'],plate:2,vb:'0 0 1200 800',thumb:plan},
  {id:'kingston',loc:'Kingston',type:'KNX system',status:'Commissioned',country:'United Kingdom',region:'Europe',year:null,sys:['KNX','MDT'],apps:['light','control'],plate:PL.findIndex(q=>q.pid==='kingston'),vb:'0 0 1600 1200',thumb:PL.find(q=>q.pid==='kingston').art,photo:true},
