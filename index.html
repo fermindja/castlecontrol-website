@@ -12,7 +12,7 @@
 <meta property="og:description" content="Portfolio of projects and technical notes from hands-on work in wired building automation.">
 <meta property="og:image" content="https://castlecontrol.uk/photos/knx-panel.jpg">
 <meta property="og:url" content="https://castlecontrol.uk/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='10' fill='%230b0b0b'/%3E%3Cg fill='%230AA6F2'%3E%3Cpath d='M8 36V23a5 5 0 0 1 10 0v13z'/%3E%3Cpath d='M21 36V23a5 5 0 0 1 10 0v13z'/%3E%3Cpath d='M34 36V23a5 5 0 0 1 10 0v13z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logos/favicon.png"><link rel="apple-touch-icon" href="logos/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -78,9 +78,10 @@ nav.open .links{display:flex!important;animation:fade .25s ease}
 .links a+a{border-top:1px solid var(--line)}
 .links a::after{display:none}
 }
+.logo{transform:none!important}.logo img{display:block;height:56px;width:auto}@media(max-width:600px){.logo img{height:44px}}
 </style>
 <nav id="nav"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Castle Control home"><i>castle</i><b>control</b></a>
+  <a class="logo" href="#top" aria-label="Castle Control home"><img src="logos/castle-control.png" alt="Castle Control, home and building automation" width="240" height="240"></a>
   <button type="button" class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M3 7h18" stroke="currentColor" stroke-width="1.6"/><path class="b" d="M3 12h18" stroke="currentColor" stroke-width="1.6"/><path class="c" d="M3 17h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <div class="links" id="links"><a href="#projects">Projects</a><a href="#work">Gallery</a><a href="#journal">Articles</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 </div></nav>
